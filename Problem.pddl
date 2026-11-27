@@ -1,9 +1,5 @@
-(define (problem gym_assistant_problem)
-  (:domain gym_assistant)
-  (:init 
-     (USER-INITIATIVE)
-  )
-  (:goal 
-     (GOAL)
-  )
+(define (problem gym_dialogue_problem)
+  (:domain gym_assistant_expanded)
+  (:init (user-initiative))
+  (:goal (goal))
 )

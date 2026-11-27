@@ -1,0 +1,219 @@
+# chmod +x preprocess/preprocess search/search search/downward-release prp
+chmod: cannot access 'search/search': No such file or directory
+# chmod +x preprocess/preprocess search/downward-release prp
+# ./prp Domain.pddl Problem.pddl --dump-policy 2
+1. Running translator
+Second argument is a file name: use two translator arguments.
+Parsing...
+Parsing: [0.000s CPU, 0.004s wall-clock]
+Normalizing task... [0.000s CPU, 0.000s wall-clock]
+Instantiating...
+Generating Datalog program... [0.000s CPU, 0.000s wall-clock]
+Normalizing Datalog program...
+Normalizing Datalog program: [0.000s CPU, 0.004s wall-clock]
+Preparing model... [0.000s CPU, 0.000s wall-clock]
+Generated 49 rules.
+Computing model... [0.000s CPU, 0.000s wall-clock]
+41 relevant atoms
+0 auxiliary atoms
+41 final queue length
+50 total queue pushes
+Completing instantiation... [0.000s CPU, 0.000s wall-clock]
+Instantiating: [0.000s CPU, 0.006s wall-clock]
+Computing fact groups...
+Finding invariants...
+20 initial candidates
+Finding invariants: [0.010s CPU, 0.006s wall-clock]
+Checking invariant weight... [0.000s CPU, 0.000s wall-clock]
+Instantiating groups... [0.000s CPU, 0.000s wall-clock]
+Collecting mutex groups... [0.000s CPU, 0.000s wall-clock]
+Choosing groups...
+18 uncovered facts
+Choosing groups: [0.000s CPU, 0.000s wall-clock]
+Building translation key... [0.000s CPU, 0.000s wall-clock]
+Computing fact groups: [0.010s CPU, 0.007s wall-clock]
+Building STRIPS to SAS dictionary... [0.000s CPU, 0.000s wall-clock]
+Building dictionary for full mutex groups... [0.000s CPU, 0.000s wall-clock]
+Building mutex information...
+Building mutex information: [0.000s CPU, 0.000s wall-clock]
+Translating task...
+Processing axioms...
+Simplifying axioms... [0.000s CPU, 0.000s wall-clock]
+Processing axioms: [0.000s CPU, 0.001s wall-clock]
+Translating task: [0.010s CPU, 0.002s wall-clock]
+13 effect conditions simplified
+0 implied preconditions added
+Detecting unreachable propositions...
+Removed false proposition: 18 = <none of those>
+0 operators removed
+1 propositions removed
+Detecting unreachable propositions: [0.000s CPU, 0.001s wall-clock]
+Translator variables: 19
+Translator derived variables: 0
+Translator facts: 38
+Translator goal facts: 1
+Translator mutex groups: 1
+Translator total mutex groups size: 2
+Translator operators: 19
+Translator axioms: 0
+Translator task size: 174
+Translator peak memory: 24084 KB
+Writing output... [0.000s CPU, 0.001s wall-clock]
+Done! [0.020s CPU, 0.022s wall-clock]
+
+2. Running preprocessor
+Building causal graph...
+The causal graph is not acyclic.
+19 variables of 19 necessary
+0 of 1 mutex groups necessary.
+19 of 19 operators necessary.
+0 of 0 axiom rules necessary.
+Building domain transition graphs...
+solveable in poly time 0
+Building successor generator...
+Preprocessor facts: 38
+Preprocessor derived variables: 0
+Preprocessor task size: 172
+Writing output...
+done
+
+
+3. Running search
+./search/downward ipc policy-repair --dump-policy 2
+This is a unit task.
+./search/downward-release --heuristic "h=ff(cost_type=1)" --search "lazy_greedy([h],preferred=[h])" --random-seed 814102613 --dump-policy 2 < output
+Simplifying transitions... done!
+Variables: 19
+Bytes per state: 4
+
+Total allotted time (s): 1800
+Max time for core JIC (remaining used in final-round repairs): 1800
+Max time for each of the 1 epochs: 1800
+
+ !! Warning: Disabling the simplification of unary operators !!
+ !!           to keep the non-deterministic planning sound.  !!
+Generated 7 state(s).
+Dead ends: 0 state(s). (0 recorded)
+show-welcome-message  (1)
+start-dialog_DETDUP_2  (1)
+trainer-takes-control_DETDUP_1  (1)
+finish-service  (1)
+Plan length: 4 step(s).
+Plan cost: 4
+Initial search time: 0s
+Initial total time: 0s
+
+
+Creating the simulator...
+
+
+Regressing the plan...
+
+
+Generating an initial policy...
+
+
+Computing just-in-time repairs...
+Generated 9 state(s).
+Dead ends: 0 state(s).
+
+Could not close 0 of 6 open leaf states.
+Investigated 23 states for the strong cyclic plan.
+Went through another policy of score 1
+
+Could not close 0 of 0 open leaf states.
+Investigated 11 states for the strong cyclic plan.
+Marking policy strong cyclic.
+Went through another policy of score 1
+
+
+Running a final SCD check...
+
+
+Running the simulation...
+...achieved the goal!
+
+
+
+                  -{ General Statistics }-
+
+        FSAP Combination Count: 0
+       Monotonicity violations: 0
+             Successful states: 11 +/- 0
+                       Replans: 0 +/- 0
+                       Actions: 11 +/- 0
+             Recorded Deadends: 0
+            State-Action Pairs: 16
+  Forbidden State-Action Pairs: 0
+               Strongly Cyclic: True
+                  Policy Score: 1
+                     Succeeded: 1 / 1
+ Depth limit (of 1000) reached: 0 / 1
+
+
+                  -{ Timing Statistics }-
+
+        Regression Computation: 0s
+         Engine Initialization: 0s
+                   Search Time: 0s
+           Policy Construction: 0s
+ Evaluating the policy quality: 0.04s
+              Using the policy: 0.01s
+          Just-in-case Repairs: 0.04s
+                Simulator time: 0s
+                    Total time: 0.04s
+
+
+
+Dumping the policy and fsaps...
+Strong cyclic plan found.
+Peak memory: 4956 KB
+# cat policy.out
+
+If holds: var10:0
+Execute: goal / SC / d=0
+
+If holds: var4:0 var10:1
+Execute: finish-service  / SC / d=1
+
+If holds: var8:1 var7:0 var10:1
+Execute: trainer-takes-control  / SC / d=2
+
+If holds: var12:0 var11:0 var13:0 var8:1 var0:0 var10:1
+Execute: call-workout-recommender  / SC / d=3
+
+If holds: var12:0 var11:0 var13:1 var3:0 var8:1 var10:1
+Execute: ask-health-restriction  / SC / d=4
+
+If holds: var12:0 var11:1 var13:1 var1:0 var8:1 var10:1
+Execute: ask-experience-level  / SC / d=5
+
+If holds: var12:0 var11:0 var13:1 var3:0 var8:0 var10:1
+Execute: error-treatment  / SC / d=5
+
+If holds: var12:1 var11:1 var13:1 var2:0 var8:1 var10:1
+Execute: ask-fitness-goal  / SC / d=6
+
+If holds: var12:0 var11:1 var13:1 var1:0 var8:0 var10:1
+Execute: error-treatment  / SC / d=6
+
+If holds: var12:1 var11:1 var13:1 var6:0 var8:1 var10:1
+Execute: start-workout-plan  / SC / d=7
+
+If holds: var12:1 var11:1 var13:1 var2:0 var8:0 var10:1
+Execute: error-treatment  / SC / d=7
+
+If holds: var18:0 var8:1 var5:0 var10:1
+Execute: start-dialog  / NSC / d=3
+
+If holds: var18:0 var12:1 var11:1 var13:1 var8:1 var5:0 var10:1
+Execute: start-dialog  / NSC / d=3
+
+If holds: var18:1 var8:1 var10:1
+Execute: show-welcome-message  / NSC / d=4
+
+If holds: var18:0 var8:0 var5:0 var10:1
+Execute: error-treatment  / NSC / d=4
+
+If holds: var18:0 var8:1 var9:0 var10:1
+Execute: show-gym-info  / NSC / d=4

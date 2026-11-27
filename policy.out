@@ -1,48 +1,63 @@
 
-If holds: var10:0
+If holds: var6:0
 Execute: goal / SC / d=0
 
-If holds: var4:0 var10:1
+If holds: var2:0 var6:1
 Execute: finish-service  / SC / d=1
 
-If holds: var8:1 var7:0 var10:1
+If holds: var4:0 var5:1 var6:1
 Execute: trainer-takes-control  / SC / d=2
 
-If holds: var12:0 var11:0 var13:0 var8:1 var0:0 var10:1
+If holds: var5:1 var1:0 var6:1
+Execute: ask-user-feedback  / SC / d=2
+
+If holds: var5:0 var1:0 var6:1
+Execute: error-treatment  / SC / d=3
+
+If holds: var3:0 var5:1 var6:1
+Execute: ask-assessment-date  / SC / d=3
+
+If holds: var9:0 var7:0 var11:1 var5:1 var0:7 var6:1
 Execute: call-workout-recommender  / SC / d=3
 
-If holds: var12:0 var11:0 var13:1 var3:0 var8:1 var10:1
+If holds: var3:0 var5:0 var6:1
+Execute: error-treatment  / SC / d=4
+
+If holds: var9:0 var7:0 var11:1 var5:1 var0:2 var6:1
 Execute: ask-health-restriction  / SC / d=4
 
-If holds: var12:0 var11:1 var13:1 var1:0 var8:1 var10:1
+If holds: var9:0 var11:1 var5:1 var0:0 var6:1
 Execute: ask-experience-level  / SC / d=5
 
-If holds: var12:0 var11:0 var13:1 var3:0 var8:0 var10:1
+If holds: var9:0 var7:0 var11:1 var5:0 var0:2 var6:1
 Execute: error-treatment  / SC / d=5
 
-If holds: var12:1 var11:1 var13:1 var2:0 var8:1 var10:1
+If holds: var11:1 var5:1 var0:1 var6:1
 Execute: ask-fitness-goal  / SC / d=6
 
-If holds: var12:0 var11:1 var13:1 var1:0 var8:0 var10:1
+If holds: var9:0 var11:1 var5:0 var0:0 var6:1
 Execute: error-treatment  / SC / d=6
 
-If holds: var12:1 var11:1 var13:1 var6:0 var8:1 var10:1
+If holds: var11:1 var5:1 var0:6 var6:1
 Execute: start-workout-plan  / SC / d=7
 
-If holds: var12:1 var11:1 var13:1 var2:0 var8:0 var10:1
+If holds: var11:1 var5:0 var0:1 var6:1
 Execute: error-treatment  / SC / d=7
 
-If holds: var18:0 var8:1 var5:0 var10:1
+If holds: var12:0 var5:1 var0:5 var6:1
 Execute: start-dialog  / NSC / d=3
 
-If holds: var18:0 var12:1 var11:1 var13:1 var8:1 var5:0 var10:1
+If holds: var12:0 var11:1 var5:1 var0:5 var6:1
 Execute: start-dialog  / NSC / d=3
 
-If holds: var18:1 var8:1 var10:1
+If holds: var5:1 var0:8 var6:1
 Execute: show-welcome-message  / NSC / d=4
 
-If holds: var18:0 var8:0 var5:0 var10:1
+If holds: var12:0 var5:0 var0:5 var6:1
 Execute: error-treatment  / NSC / d=4
 
-If holds: var18:0 var8:1 var9:0 var10:1
-Execute: show-gym-info  / NSC / d=4
+If holds: var12:0 var5:1 var0:3 var6:1
+Execute: show-classes-schedule  / NSC / d=4
+
+If holds: var12:0 var5:1 var0:4 var6:1
+Execute: show-plans-info  / NSC / d=4

@@ -1,0 +1,45 @@
+// Grafo da Politica de Dialogo
+digraph PolicyGraph {
+	dpi=300 rankdir=TB
+	node [fontname=Helvetica fontsize=10 shape=rectangle style="filled,rounded"]
+	S0 [label="INICIO (S0)
+Action: show-welcome-message" color="#4A90E2" fillcolor="#D0E1F9" penwidth=2]
+	S1 [label="MENU PRINCIPAL (S1)
+Action: start-dialog" color="#7F8C8D" fillcolor="#EAECEE"]
+	S2 [label="INICIAR TREINO (S2)
+Action: start-workout-plan" color="#7F8C8D" fillcolor="#EAECEE"]
+	S5 [label="COLETA DE META (S5)
+Action: ask-fitness-goal" color="#BDC3C7" fillcolor="#FDFEFE"]
+	S6 [label="COLETA DE EXP (S6)
+Action: ask-experience-level" color="#BDC3C7" fillcolor="#FDFEFE"]
+	S7 [label="COLETA DE SAUDE (S7)
+Action: ask-health-restriction" color="#BDC3C7" fillcolor="#FDFEFE"]
+	S8 [label="RECOMENDADOR (S8)
+Action: call-workout-recommender" color="#F1C40F" fillcolor="#FCF3CF"]
+	S3 [label="INFORMACOES (S3)
+Action: show-gym-info" color="#BDC3C7" fillcolor="#FDFEFE"]
+	S4 [label="INSTRUTOR HUMANO (S4)
+Action: trainer-takes-control" color="#8E44AD" fillcolor="#E8DAEF"]
+	S_ERR [label="TRATAMENTO DE ERRO
+Action: error-treatment" color="#E74C3C" fillcolor="#FADBD8" penwidth=2]
+	GOAL [label="OBJETIVO ALCANCADO (G)
+Action: finish-service" color="#27AE60" fillcolor="#D4EFDF" penwidth=2]
+	S0 -> S1 [label=iniciar]
+	S1 -> S2 [label="opcao 1: treino"]
+	S1 -> S3 [label="opcao 2: info"]
+	S1 -> S4 [label="opcao 3: instrutor"]
+	S1 -> S_ERR [label="entrada invalida"]
+	S2 -> S5 [label=confirmar]
+	S5 -> S6 [label="informou meta"]
+	S5 -> S_ERR [label=erro]
+	S6 -> S7 [label="informou nivel"]
+	S6 -> S_ERR [label=erro]
+	S7 -> S8 [label="informou restricao"]
+	S7 -> S_ERR [label=erro]
+	S8 -> GOAL [label="sucesso recomendacao"]
+	S8 -> S4 [label="falha recomendacao"]
+	S3 -> S1 [label="voltar menu"]
+	S3 -> GOAL [label=encerrar]
+	S4 -> GOAL [label="atendimento concluido"]
+	S_ERR -> S1 [label="retornar contexto" color="#E74C3C" style=dashed]
+}

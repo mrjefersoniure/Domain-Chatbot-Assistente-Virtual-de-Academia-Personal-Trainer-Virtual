@@ -1,107 +1,118 @@
-(define (domain gym_assistant)
-  (:requirements :strips)
-
+(define (domain gym_assistant_expanded)
+  (:requirements :strips :non-deterministic)
   (:predicates
-     (USER-INITIATIVE)
-     (STARTED)
-     (GOAL)
-     (CAN-GO-ERROR-TREATMENT)
-
-     (CAN-DO-START-DIALOG)
-     (CAN-DO-START-WORKOUT-PLAN)
-     (CAN-DO-ASK-FITNESS-GOAL)
-     (CAN-DO-ASK-EXPERIENCE-LEVEL)
-     (CAN-DO-ASK-HEALTH-RESTRICTION)
-     (CAN-CALL-WORKOUT-RECOMMENDER)
-     (CAN-SHOW-GYM-INFO)
-     (CAN-DO-TRAINER-TAKE-CONTROL)
-     (CAN-DO-FINISH-SERVICE)
-
-     (SEND-FITNESS-GOAL)
-     (HAVE-FITNESS-GOAL)
-     (SEND-EXPERIENCE-LEVEL)
-     (HAVE-EXPERIENCE-LEVEL)
-     (SEND-HEALTH-RESTRICTION)
-     (HAVE-HEALTH-RESTRICTION)
-     (HAVE-RECOMMENDED-WORKOUT)
-     (CAN-BACK-DIALOG)
+    (user-initiative)
+    (started)
+    (goal)
+    (can-go-error-treatment)
+    (can-do-start-dialog)
+    (can-do-workout-plan)
+    (can-do-ask-goal)
+    (can-do-ask-experience)
+    (can-do-ask-restriction)
+    (can-do-fitness-assessment)
+    (can-do-ask-assessment-date)
+    (can-do-show-plans)
+    (can-do-show-classes)
+    (can-do-human-transfer)
+    (can-do-ask-feedback)
+    (can-do-finish-service)
+    (have-goal)
+    (have-experience)
+    (have-restriction)
+    (have-workout-recommended)
+    (have-assessment-date)
+    (have-plan-selected)
+    (have-feedback)
   )
-
   (:action show-welcome-message
-     :precondition (and (USER-INITIATIVE))
-     :effect (and (STARTED) (CAN-DO-START-DIALOG) (not (USER-INITIATIVE)))
+    :precondition (and (user-initiative))
+    :effect (and (started) (can-do-start-dialog) (not (user-initiative)))
   )
-
   (:action start-dialog
-     :precondition (and (STARTED) (CAN-DO-START-DIALOG) (not (CAN-GO-ERROR-TREATMENT)))
-     :effect (oneof
-        (and (CAN-DO-START-WORKOUT-PLAN) (not (CAN-DO-START-DIALOG)))
-        (and (CAN-SHOW-GYM-INFO) (not (CAN-DO-START-DIALOG)))
-        (and (CAN-DO-TRAINER-TAKE-CONTROL) (not (CAN-DO-START-DIALOG)))
-        (and (CAN-DO-START-DIALOG) (CAN-GO-ERROR-TREATMENT))
-     )
+    :precondition (and (started) (can-do-start-dialog) (not (can-go-error-treatment)))
+    :effect (oneof
+      (and (can-do-workout-plan) (not (can-do-start-dialog)))
+      (and (can-do-fitness-assessment) (not (can-do-start-dialog)))
+      (and (can-do-show-plans) (not (can-do-start-dialog)))
+      (and (can-do-show-classes) (not (can-do-start-dialog)))
+      (and (can-do-human-transfer) (not (can-do-start-dialog)))
+      (and (can-go-error-treatment))
+    )
   )
-
   (:action start-workout-plan
-     :precondition (and (CAN-DO-START-WORKOUT-PLAN) (not (CAN-GO-ERROR-TREATMENT)))
-     :effect (and (not (CAN-DO-START-WORKOUT-PLAN)) (CAN-DO-ASK-FITNESS-GOAL))
+    :precondition (and (can-do-workout-plan) (not (can-go-error-treatment)))
+    :effect (and (can-do-ask-goal) (not (can-do-workout-plan)))
   )
-
   (:action ask-fitness-goal
-     :precondition (and (CAN-DO-ASK-FITNESS-GOAL) (not (HAVE-FITNESS-GOAL)) (not (CAN-GO-ERROR-TREATMENT)))
-     :effect (oneof
-        (and (HAVE-FITNESS-GOAL) (SEND-FITNESS-GOAL) (not (CAN-DO-ASK-FITNESS-GOAL)) (CAN-DO-ASK-EXPERIENCE-LEVEL))
-        (and (CAN-GO-ERROR-TREATMENT))
-     )
+    :precondition (and (can-do-ask-goal) (not (can-go-error-treatment)))
+    :effect (oneof
+      (and (have-goal) (can-do-ask-experience) (not (can-do-ask-goal)))
+      (and (can-go-error-treatment))
+    )
   )
-
   (:action ask-experience-level
-     :precondition (and (CAN-DO-ASK-EXPERIENCE-LEVEL) (HAVE-FITNESS-GOAL) (not (HAVE-EXPERIENCE-LEVEL)) (not (CAN-GO-ERROR-TREATMENT)))
-     :effect (oneof
-        (and (HAVE-EXPERIENCE-LEVEL) (SEND-EXPERIENCE-LEVEL) (not (CAN-DO-ASK-EXPERIENCE-LEVEL)) (CAN-DO-ASK-HEALTH-RESTRICTION))
-        (and (CAN-GO-ERROR-TREATMENT))
-     )
+    :precondition (and (can-do-ask-experience) (have-goal) (not (can-go-error-treatment)))
+    :effect (oneof
+      (and (have-experience) (can-do-ask-restriction) (not (can-do-ask-experience)))
+      (and (can-go-error-treatment))
+    )
   )
-
   (:action ask-health-restriction
-     :precondition (and (CAN-DO-ASK-HEALTH-RESTRICTION) (HAVE-EXPERIENCE-LEVEL) (not (HAVE-HEALTH-RESTRICTION)) (not (CAN-GO-ERROR-TREATMENT)))
-     :effect (oneof
-        (and (HAVE-HEALTH-RESTRICTION) (SEND-HEALTH-RESTRICTION) (not (CAN-DO-ASK-HEALTH-RESTRICTION)) (CAN-CALL-WORKOUT-RECOMMENDER))
-        (and (CAN-GO-ERROR-TREATMENT))
-     )
+    :precondition (and (can-do-ask-restriction) (have-experience) (not (can-go-error-treatment)))
+    :effect (oneof
+      (and (have-restriction) (not (can-do-ask-restriction)))
+      (and (can-go-error-treatment))
+    )
   )
-
   (:action call-workout-recommender
-     :precondition (and (CAN-CALL-WORKOUT-RECOMMENDER) (HAVE-FITNESS-GOAL) (HAVE-EXPERIENCE-LEVEL) (HAVE-HEALTH-RESTRICTION) (not (CAN-GO-ERROR-TREATMENT)))
-     :effect (oneof
-        (and (HAVE-RECOMMENDED-WORKOUT) (not (CAN-CALL-WORKOUT-RECOMMENDER)) (CAN-DO-FINISH-SERVICE))
-        (and (CAN-DO-TRAINER-TAKE-CONTROL) (not (CAN-CALL-WORKOUT-RECOMMENDER)))
-     )
+    :precondition (and (have-goal) (have-experience) (have-restriction) (not (have-workout-recommended)))
+    :effect (oneof
+      (and (have-workout-recommended) (can-do-ask-feedback))
+      (and (can-do-human-transfer))
+    )
   )
-
-  (:action show-gym-info
-     :precondition (and (CAN-SHOW-GYM-INFO) (not (CAN-GO-ERROR-TREATMENT)))
-     :effect (oneof
-        (and (CAN-DO-START-DIALOG) (not (CAN-SHOW-GYM-INFO)))
-        (and (CAN-DO-FINISH-SERVICE) (not (CAN-SHOW-GYM-INFO)))
-     )
+  (:action ask-assessment-date
+    :precondition (and (can-do-fitness-assessment) (not (can-go-error-treatment)))
+    :effect (oneof
+      (and (have-assessment-date) (can-do-ask-feedback) (not (can-do-fitness-assessment)))
+      (and (can-go-error-treatment))
+    )
   )
-
+  (:action show-plans-info
+    :precondition (and (can-do-show-plans) (not (can-go-error-treatment)))
+    :effect (oneof
+      (and (have-plan-selected) (can-do-ask-feedback) (not (can-do-show-plans)))
+      (and (can-do-start-dialog) (not (can-do-show-plans)))
+    )
+  )
+  (:action show-classes-schedule
+    :precondition (and (can-do-show-classes) (not (can-go-error-treatment)))
+    :effect (oneof
+      (and (can-do-ask-feedback) (not (can-do-show-classes)))
+      (and (can-do-start-dialog) (not (can-do-show-classes)))
+    )
+  )
   (:action trainer-takes-control
-     :precondition (and (CAN-DO-TRAINER-TAKE-CONTROL) (not (CAN-GO-ERROR-TREATMENT)))
-     :effect (oneof
-        (and (CAN-DO-TRAINER-TAKE-CONTROL))
-        (and (CAN-DO-FINISH-SERVICE) (not (CAN-DO-TRAINER-TAKE-CONTROL)))
-     )
+    :precondition (and (can-do-human-transfer) (not (can-go-error-treatment)))
+    :effect (oneof
+      (and (can-do-ask-feedback) (not (can-do-human-transfer)))
+      (and (can-do-finish-service) (not (can-do-human-transfer)))
+    )
   )
-
   (:action error-treatment
-     :precondition (and (CAN-GO-ERROR-TREATMENT))
-     :effect (and (not (CAN-GO-ERROR-TREATMENT)))
+    :precondition (and (can-go-error-treatment))
+    :effect (and (not (can-go-error-treatment)))
   )
-
+  (:action ask-user-feedback
+    :precondition (and (can-do-ask-feedback) (not (can-go-error-treatment)))
+    :effect (oneof
+      (and (have-feedback) (can-do-finish-service) (not (can-do-ask-feedback)))
+      (and (can-go-error-treatment))
+    )
+  )
   (:action finish-service
-     :precondition (and (CAN-DO-FINISH-SERVICE) (not (GOAL)))
-     :effect (and (GOAL))
+    :precondition (and (can-do-finish-service) (not (goal)))
+    :effect (and (goal))
   )
 )
